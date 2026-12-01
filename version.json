@@ -1,0 +1,9 @@
+{
+  "_comment": "What the app checks to know whether it is out of date. It reads this from wromlyy/tiktokmod at startup and every five minutes. version must stay dotted numbers (Updater.compare).",
+  "version": "1.0.0",
+  "title": "TikTok W 1.0.0",
+  "url": "https://github.com/wromlyy/tiktokmod/releases/download/1.0.0/tiktokw.apk",
+  "notes": "First TikTok W build, on TikTok 47.9.3. Adds Kyrgyz, watch history and statistics, feed and comment keyword filters, translation, app lock and a backup centre. Contains code from TikTok Mi (dkramochka) and MargyT (narezany), GPL-3.0 · modified, not by their authors.",
+  "notes_ru": "Первая сборка TikTok W на TikTok 47.9.3. Добавлены кыргызский язык, история и статистика просмотров, фильтры ленты и комментариев по словам, перевод, блокировка приложения и центр резервных копий. Содержит код TikTok Mi (dkramochka) и MargyT (narezany), GPL-3.0 · изменено, не их авторами.",
+  "notes_ky": "TikTok 47.9.3 негизиндеги TikTok W биринчи жыйнагы. Кыргыз тили, көрүү тарыхы жана статистикасы, түрмөк жана комментарий чыпкалары, котормо, колдонмону кулпулоо жана камдык көчүрмө борбору кошулду. TikTok Mi (dkramochka) жана MargyT (narezany) кодун камтыйт, GPL-3.0 · өзгөртүлгөн, алардын авторлору эмес."
+}
