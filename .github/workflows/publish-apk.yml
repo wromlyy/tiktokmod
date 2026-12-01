@@ -1,0 +1,45 @@
+name: publish APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Actions run ID containing the tiktokw.apk artifact
+        required: true
+        type: string
+      tag_name:
+        description: GitHub Release tag
+        required: false
+        default: 1.0.0
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: download built APK
+        uses: actions/download-artifact@v4
+        with:
+          name: tiktokw.apk
+          path: ./dist
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: publish direct APK download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag_name }}
+        run: |
+          set -euo pipefail
+          test -s dist/tiktokw.apk
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/tiktokw.apk --clobber
+          else
+            gh release create "$TAG" dist/tiktokw.apk \
+              --title "TikTok W v$TAG" \
+              --notes "TikTok W APK build."
+          fi
