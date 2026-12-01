@@ -364,7 +364,7 @@ class PngTest(unittest.TestCase):
             self.assertEqual(small.width, size)
             at = ((size // 8) * size + size // 2) * 4
             self.assertEqual(tuple(small.pixels[at:at + 4]),
-                             (0x3D, 0x8B, 0xFF, 0xFF))
+                             ((artwork.GROUND >> 16) & 0xFF, (artwork.GROUND >> 8) & 0xFF, artwork.GROUND & 0xFF, 0xFF))
             self.assertEqual(small.pixels[3], 0)   # and the corner is gone
 
     def test_encode_decode_is_lossless(self):
@@ -685,7 +685,7 @@ class IconTest(unittest.TestCase):
             # the ground rather than the corner: the master is rounded
             at = ((image.height // 8) * image.width + image.width // 2) * 4
             self.assertEqual(tuple(image.pixels[at:at + 4]),
-                             (0x3D, 0x8B, 0xFF, 0xFF))
+                             ((artwork.GROUND >> 16) & 0xFF, (artwork.GROUND >> 8) & 0xFF, artwork.GROUND & 0xFF, 0xFF))
 
         # the adaptive icon still points where it did; its layers are ours now
         adaptive = Axml.parse(self.apk.read("res/mipmap-anydpi-v26/ic_app.xml"))
